@@ -22,6 +22,7 @@ ul.custom-pagination > li { margin: 0; }
 ul.custom-pagination .swiper-pagination-bullet:only-child { display: inline-block !important; }
 .controls .swiper-pagination-bullet, .custom-pagination .swiper-pagination-bullet { width: 36px; height: 36px; margin: 0; border: 1px solid #52677f; border-radius: 50%; background: white; color: #172538; opacity: 1; font: inherit; cursor: pointer; }
 .controls .swiper-pagination-bullet-active, .custom-pagination .swiper-pagination-bullet-active { background: #172538; color: white; border: 3px solid #172538; font-weight: bold; }
+.custom-pagination > [role="option"] { display: grid; place-items: center; }
 :focus-visible { outline: 3px solid #c53d00; outline-offset: 3px; }
 @media (max-width: 480px) { .controls { flex-wrap: wrap; justify-content: space-between; } .controls .swiper-pagination, .custom-pagination { order: 3; width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .swiper-wrapper { transition-duration: 0ms !important; } }

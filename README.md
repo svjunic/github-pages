@@ -13,6 +13,7 @@
     - [1-5. 1枚表示・フェード・独自pagination・タブ形式・aria-selected](https://svjunic.github.io/github-pages/swiper/1-5.html)
     - [1-6. 1枚表示・フェード・独自pagination・タブ形式・aria属性なし](https://svjunic.github.io/github-pages/swiper/1-6.html)
     - [1-7. 1枚表示・フェード・独自pagination・リスト形式・aria-pressed](https://svjunic.github.io/github-pages/swiper/1-7.html)
+    - [1-8. 1枚表示・フェード・独自pagination・リスト形式・aria-selected](https://svjunic.github.io/github-pages/swiper/1-8.html)
     - [2-1. 4枚送り・標準pagination・aria-currentあり](https://svjunic.github.io/github-pages/swiper/2-1.html)
     - [2-2. 4枚送り・標準pagination・aria-current付与後に削除](https://svjunic.github.io/github-pages/swiper/2-2.html)
     - [2-3. 4枚送り・独自pagination・aria-currentなし](https://svjunic.github.io/github-pages/swiper/2-3.html)
@@ -20,3 +21,4 @@
     - [2-5. 4枚送り・独自pagination・タブ形式・aria-selected](https://svjunic.github.io/github-pages/swiper/2-5.html)
     - [2-6. 4枚送り・独自pagination・タブ形式・aria属性なし](https://svjunic.github.io/github-pages/swiper/2-6.html)
     - [2-7. 4枚送り・独自pagination・リスト形式・aria-pressed](https://svjunic.github.io/github-pages/swiper/2-7.html)
+    - [2-8. 4枚送り・独自pagination・リスト形式・aria-selected](https://svjunic.github.io/github-pages/swiper/2-8.html)
