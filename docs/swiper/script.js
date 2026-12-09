@@ -8,7 +8,9 @@
   const custom = document.body.dataset.pagination === "custom";
   const customPagination = document.querySelector(".custom-pagination");
   const useSelected = customPagination?.matches('[role="listbox"]');
-  const usePressed = customPagination?.matches('[role="list"]');
+  const useList = customPagination?.matches('[role="list"]');
+  const usePressed = useList && document.body.dataset.current !== "label";
+  const useRovingTabIndex = useList || useSelected;
   const stateAttribute = useSelected ? "aria-selected" : "aria-pressed";
   const indicatorSelector = useSelected ? '[role="option"]' : "button";
   const swiper = new Swiper(".swiper", {
@@ -60,7 +62,7 @@
       autoplayToggle.textContent = "自動再生を停止";
     }
   });
-  if (usePressed || useSelected) {
+  if (useRovingTabIndex) {
     function setTabStop(button) {
       customPagination.querySelector('[tabindex="0"]').tabIndex = -1;
       button.tabIndex = 0;
@@ -71,7 +73,7 @@
     });
     customPagination.addEventListener("focusout", (event) => {
       if (!customPagination.contains(event.relatedTarget)) {
-        setTabStop(customPagination.querySelector(`[${stateAttribute}="true"]`));
+        setTabStop(customPagination.querySelector(".swiper-pagination-bullet-active"));
       }
     });
     customPagination.addEventListener("keydown", (event) => {
@@ -100,7 +102,7 @@
       const activeGroup = Math.floor(swiper.activeIndex / groupSize);
       let restoreFocus = false;
       if (el.children.length !== count) {
-        restoreFocus = (usePressed || useSelected) && el.contains(document.activeElement);
+        restoreFocus = useRovingTabIndex && el.contains(document.activeElement);
         el.replaceChildren(...Array.from({ length: count }, (_, index) => {
           const indicator = document.createElement(useSelected ? "li" : "button");
           if (useSelected) indicator.setAttribute("role", "option");
@@ -108,7 +110,7 @@
           indicator.className = "swiper-pagination-bullet";
           indicator.textContent = index + 1;
           indicator.addEventListener("click", () => swiper.slideTo(index * groupSize));
-          if (usePressed) {
+          if (useList) {
             const item = document.createElement("li");
             item.append(indicator);
             return item;
@@ -123,16 +125,16 @@
         const start = index * groupSize + 1;
         const end = Math.min(swiper.slides.length, start + groupSize - 1);
         const range = start === end ? String(start) : `${start}〜${end}`;
-        const suffix = useSelected ? "" : usePressed && active ? "、表示中" : "を表示";
+        const suffix = useSelected ? "" : useList && active ? "、表示中" : "を表示";
         const label = `スライド${range}${suffix}`;
         if (indicator.getAttribute("aria-label") !== label) {
           indicator.setAttribute("aria-label", label);
         }
         indicator.classList.toggle("swiper-pagination-bullet-active", active);
-        if (usePressed || useSelected) {
-          if (indicator.getAttribute(stateAttribute) !== String(active)) {
-            indicator.setAttribute(stateAttribute, String(active));
-          }
+        if ((usePressed || useSelected) && indicator.getAttribute(stateAttribute) !== String(active)) {
+          indicator.setAttribute(stateAttribute, String(active));
+        }
+        if (useRovingTabIndex) {
           indicator.tabIndex = indicator === tabStop ? 0 : -1;
         }
       });
