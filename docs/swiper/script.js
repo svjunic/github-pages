@@ -96,9 +96,6 @@
           button.type = "button";
           button.className = "swiper-pagination-bullet";
           button.textContent = index + 1;
-          const start = index * groupSize + 1;
-          const end = Math.min(swiper.slides.length, start + groupSize - 1);
-          button.setAttribute("aria-label", `スライド${start}${start === end ? "" : `〜${end}`}を表示`);
           button.addEventListener("click", () => swiper.slideTo(index * groupSize));
           if (usePressed) {
             const item = document.createElement("li");
@@ -112,6 +109,13 @@
       const tabStop = el.contains(document.activeElement) ? document.activeElement : buttons[activeGroup];
       buttons.forEach((button, index) => {
         const active = index === activeGroup;
+        const start = index * groupSize + 1;
+        const end = Math.min(swiper.slides.length, start + groupSize - 1);
+        const range = start === end ? String(start) : `${start}〜${end}`;
+        const label = `スライド${range}${usePressed && active ? "、表示中" : "を表示"}`;
+        if (button.getAttribute("aria-label") !== label) {
+          button.setAttribute("aria-label", label);
+        }
         button.classList.toggle("swiper-pagination-bullet-active", active);
         if (usePressed && button.getAttribute("aria-pressed") !== String(active)) {
           button.setAttribute("aria-pressed", String(active));
