@@ -6,6 +6,8 @@
   const group = Number(document.body.dataset.group);
   const useCurrent = document.body.dataset.current === "true";
   const custom = document.body.dataset.pagination === "custom";
+  const customPagination = document.querySelector(".custom-pagination");
+  const usePressed = customPagination?.matches("ul");
   const swiper = new Swiper(".swiper", {
     effect: document.body.dataset.effect || "slide",
     fadeEffect: { crossFade: true },
@@ -55,10 +57,13 @@
   function syncState() {
     // Register after construction so Swiper's a11y handler runs first.
     if (custom) {
-      const el = document.querySelector(".custom-pagination");
+      const el = customPagination;
       const groupSize = Number(swiper.params.slidesPerGroup);
       const count = Math.ceil(swiper.slides.length / groupSize);
+      const activeGroup = Math.floor(swiper.activeIndex / groupSize);
+      let restoreFocus = false;
       if (el.children.length !== count) {
+        restoreFocus = usePressed && el.contains(document.activeElement);
         el.replaceChildren(...Array.from({ length: count }, (_, index) => {
           const button = document.createElement("button");
           button.type = "button";
@@ -68,12 +73,23 @@
           const end = Math.min(swiper.slides.length, start + groupSize - 1);
           button.setAttribute("aria-label", `スライド${start}${start === end ? "" : `〜${end}`}を表示`);
           button.addEventListener("click", () => swiper.slideTo(index * groupSize));
+          if (usePressed) {
+            const item = document.createElement("li");
+            item.append(button);
+            return item;
+          }
           return button;
         }));
       }
-      [...el.children].forEach((button, index) => {
-        button.classList.toggle("swiper-pagination-bullet-active", index === Math.floor(swiper.activeIndex / groupSize));
+      const buttons = el.querySelectorAll("button");
+      buttons.forEach((button, index) => {
+        const active = index === activeGroup;
+        button.classList.toggle("swiper-pagination-bullet-active", active);
+        if (usePressed && button.getAttribute("aria-pressed") !== String(active)) {
+          button.setAttribute("aria-pressed", String(active));
+        }
       });
+      if (restoreFocus) buttons[activeGroup].focus({ preventScroll: true });
     } else {
       swiper.pagination.bullets.each((bullet) => {
         if (!useCurrent) bullet.removeAttribute("aria-current");

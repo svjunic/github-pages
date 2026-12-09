@@ -16,6 +16,10 @@ li { margin-block: 8px; }
 .controls > button, .autoplay-toggle { flex-shrink: 0; padding: 10px 16px; border: 1px solid #52677f; border-radius: 6px; background: white; color: #172538; font: inherit; cursor: pointer; }
 .controls > button:disabled { opacity: .45; cursor: default; }
 .controls .swiper-pagination, .custom-pagination { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+ul.custom-pagination { margin: 0; padding: 0; list-style: none; }
+ul.custom-pagination > li { margin: 0; }
+/* Swiper hides lone bullets, but each list item has its own button. */
+ul.custom-pagination .swiper-pagination-bullet:only-child { display: inline-block !important; }
 .controls .swiper-pagination-bullet, .custom-pagination .swiper-pagination-bullet { width: 36px; height: 36px; margin: 0; border: 1px solid #52677f; border-radius: 50%; background: white; color: #172538; opacity: 1; font: inherit; cursor: pointer; }
 .controls .swiper-pagination-bullet-active, .custom-pagination .swiper-pagination-bullet-active { background: #172538; color: white; border: 3px solid #172538; font-weight: bold; }
 :focus-visible { outline: 3px solid #c53d00; outline-offset: 3px; }
