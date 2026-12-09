@@ -45,15 +45,42 @@
     },
   });
   const autoplayToggle = document.querySelector(".autoplay-toggle");
+  function stopAutoplay() {
+    swiper.autoplay.stop();
+    autoplayToggle.textContent = "自動再生を開始";
+  }
   autoplayToggle.addEventListener("click", () => {
     if (swiper.autoplay.running) {
-      swiper.autoplay.stop();
-      autoplayToggle.textContent = "自動再生を開始";
+      stopAutoplay();
     } else {
       swiper.autoplay.start();
       autoplayToggle.textContent = "自動再生を停止";
     }
   });
+  if (usePressed) {
+    function setTabStop(button) {
+      customPagination.querySelector('button[tabindex="0"]').tabIndex = -1;
+      button.tabIndex = 0;
+    }
+    customPagination.addEventListener("focusin", (event) => {
+      setTabStop(event.target);
+      stopAutoplay();
+    });
+    customPagination.addEventListener("focusout", (event) => {
+      if (!customPagination.contains(event.relatedTarget)) {
+        setTabStop(customPagination.querySelector('button[aria-pressed="true"]'));
+      }
+    });
+    customPagination.addEventListener("keydown", (event) => {
+      const item = event.target.parentElement;
+      let neighbor;
+      if (event.key === "ArrowLeft") neighbor = item.previousElementSibling;
+      else if (event.key === "ArrowRight") neighbor = item.nextElementSibling;
+      else return;
+      event.preventDefault();
+      neighbor?.firstElementChild.focus();
+    });
+  }
   function syncState() {
     // Register after construction so Swiper's a11y handler runs first.
     if (custom) {
@@ -82,12 +109,14 @@
         }));
       }
       const buttons = el.querySelectorAll("button");
+      const tabStop = el.contains(document.activeElement) ? document.activeElement : buttons[activeGroup];
       buttons.forEach((button, index) => {
         const active = index === activeGroup;
         button.classList.toggle("swiper-pagination-bullet-active", active);
         if (usePressed && button.getAttribute("aria-pressed") !== String(active)) {
           button.setAttribute("aria-pressed", String(active));
         }
+        if (usePressed) button.tabIndex = button === tabStop ? 0 : -1;
       });
       if (restoreFocus) buttons[activeGroup].focus({ preventScroll: true });
     } else {

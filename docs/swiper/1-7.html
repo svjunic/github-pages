@@ -35,16 +35,17 @@
     <button type="button" class="autoplay-toggle">自動再生を停止</button>
     <div class="controls">
       <button type="button" class="previous">前へ</button>
-      <ul class="custom-pagination" role="list" aria-label="表示するグループを選択"></ul>
+      <ul class="custom-pagination" role="list" aria-label="表示するグループを選択" aria-describedby="pagination-help"></ul>
       <button type="button" class="next">次へ</button>
     </div>
+    <p id="pagination-help">インジケーターでは左右キーで候補を移動し、Enter／Spaceキーで表示を切り替えます。インジケーターにフォーカスすると自動再生を停止します。</p>
   </section>
   <p id="status"></p>
   <p id="load-error" role="alert" hidden>Swiperを読み込めませんでした。ページを再読み込みしてください。</p>
   <h2>確認ポイント</h2>
   <ul>
     <li>前後ボタン、インジケーター、スワイプでフェード切り替えされること。</li>
-    <li>インジケーターをTabキーで選び、Enter／Spaceキーで切り替えたときの読み上げ。</li>
+    <li>Tabキーで表示中のインジケーターに入り、左右キーではフォーカスだけが移動すること。Enter／Spaceキーで表示を切り替えたときの読み上げ。</li>
     <li>768pxを境に画面幅を変えたときの送り枚数、インジケーター数、現在位置。</li>
   </ul>
   <p>各リスト項目にはボタンが1つあり、表示中のグループはaria-pressed="true"、ほかのグループはaria-pressed="false"になります。</p>
